@@ -2,7 +2,7 @@ fastapi
 uvicorn
 python-multipart
 pydantic
-streamlit
+streamlit>=1.50.0
 pandas
 requests
 google-genai

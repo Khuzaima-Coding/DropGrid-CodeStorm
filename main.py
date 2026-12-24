@@ -65,8 +65,8 @@ ALLOWED_IMAGE_TYPES = {
     "image/webp": "image/webp",
 }
 
-DEFAULT_MODEL = "gemini-3.8-flash"
-GEMINI_TIMEOUT_MS = 20_000
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
+GEMINI_TIMEOUT_MS = 25_000
 MAX_COPILOT_ROUNDS = 4
 
 IssueType = Literal["shortage", "leakage", "flooding", "other"]

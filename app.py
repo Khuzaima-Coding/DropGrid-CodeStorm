@@ -1,15 +1,114 @@
 """Streamlit Command Center UI for Paani Alert Triage (HTTP-only client)."""
 from __future__ import annotations
 
+import html
 import os
+import sys
+import threading
+import time
 from datetime import datetime
+from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import pandas as pd
 import requests
 import streamlit as st
 
+_APP_DIR = Path(__file__).resolve().parent
+if str(_APP_DIR) not in sys.path:
+    sys.path.insert(0, str(_APP_DIR))
+
+
+def _sync_streamlit_secrets() -> None:
+    """Copy top-level Streamlit Secrets into os.environ for cloud deployment."""
+    secret_keys = ("API_URL", "GEMINI_API_KEY", "GEMINI_MODEL", "FORCE_FALLBACK")
+    try:
+        secrets = st.secrets
+    except Exception:
+        return
+    for key in secret_keys:
+        try:
+            if key in secrets:
+                val = str(secrets[key]).strip()
+                if val:
+                    os.environ.setdefault(key, val)
+        except Exception:
+            continue
+
+
+_sync_streamlit_secrets()
+
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
+
+
+def _parse_local_api(url: str) -> tuple[bool, str, int]:
+    """Return (is_local, host, port) for http://localhost|127.0.0.1 URLs."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme == "http" and host in ("127.0.0.1", "localhost"):
+        port = parsed.port or 8000
+        return True, host, port
+    return False, host, parsed.port or 80
+
+
+@st.cache_resource(show_spinner=False)
+def _ensure_embedded_backend(api_url: str) -> str | None:
+    """Start the FastAPI backend in a background thread when deploying standalone (e.g. Streamlit Cloud).
+
+    Returns None on success (or when an external/already-running API is used),
+    or an error string if the embedded backend fails to start.
+    """
+    is_local, host, port = _parse_local_api(api_url)
+    if not is_local:
+        return None
+
+    # Use an already-running local uvicorn server if present (e.g. 2-terminal dev).
+    try:
+        r = requests.get(f"{api_url}/health", timeout=1.5)
+        if r.status_code == 200:
+            return None
+    except Exception:
+        pass
+
+    try:
+        import uvicorn
+        import main as backend_main
+
+        class _NoSignalServer(uvicorn.Server):
+            def install_signal_handlers(self) -> None:
+                # Signal handlers cannot be installed outside Python's main thread.
+                return
+
+        config = uvicorn.Config(
+            backend_main.app,
+            host=host,
+            port=port,
+            log_level="warning",
+            loop="asyncio",
+            lifespan="on",
+        )
+        server = _NoSignalServer(config)
+        thread = threading.Thread(
+            target=server.run,
+            name="paani-embedded-api",
+            daemon=True,
+        )
+        thread.start()
+
+        deadline = time.time() + 10.0
+        while time.time() < deadline:
+            try:
+                r = requests.get(f"{api_url}/health", timeout=1.0)
+                if r.status_code == 200:
+                    return None
+            except Exception:
+                pass
+            time.sleep(0.2)
+
+        return f"Embedded backend started on {api_url} but did not respond within 10s."
+    except Exception as exc:
+        return f"Failed to start embedded backend: {exc}"
 
 SEVERITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 SEVERITY_COLOR = {
@@ -224,7 +323,7 @@ button[data-baseweb="tab"] {
 
 def api_health() -> dict[str, Any] | None:
     try:
-        r = requests.get(f"{API_URL}/health", timeout=4)
+        r = requests.get(f"{API_URL}/health", timeout=5)
         r.raise_for_status()
         return r.json()
     except Exception:
@@ -322,9 +421,10 @@ def _spread_overlapping_points(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# Fetch live API state
+# Ensure backend is reachable (auto-starts in-process on Streamlit Cloud)
 # ---------------------------------------------------------------------------
 
+backend_boot_error = _ensure_embedded_backend(API_URL)
 health = api_health()
 api_online = health is not None and health.get("status") == "ok"
 llm_live = bool(health and health.get("llm"))
@@ -400,8 +500,9 @@ with st.sidebar:
 
 
 if not api_online:
+    extra = f"\n\n**Startup detail:** `{backend_boot_error}`" if backend_boot_error else ""
     st.error(
-        f"⚠️ **Cannot reach the Paani Alert backend at `{API_URL}`.**\n\n{FALLBACK_START_HINT}"
+        f"⚠️ **Cannot reach the Paani Alert backend at `{API_URL}`.**{extra}\n\n{FALLBACK_START_HINT}"
     )
     st.stop()
 
@@ -547,10 +648,14 @@ with tab_report:
                 )
 
             card_cls = "triage-card triage-card-hot" if is_hot else "triage-card"
+            safe_area = html.escape(str(last["area"]))
+            safe_summary = html.escape(str(b["summary"]))
+            safe_action = html.escape(str(b["recommended_action"]))
+            safe_id = html.escape(str(last["report_id"]))
             st.markdown(
                 f"""<div class="{card_cls}">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
-<span style="font-weight:800;font-size:1.05rem;">Report #{last['report_id']} · {last['area']}</span>
+<span style="font-weight:800;font-size:1.05rem;">Report #{safe_id} · {safe_area}</span>
 <span class="triage-chip" style="background:{source_bg};color:#FFF;margin:0;">{source_label}</span>
 </div>
 <div>
@@ -559,10 +664,10 @@ with tab_report:
 <span class="triage-chip" style="background:{'#DC2626' if is_hot else '#0EA5E9'};color:#FFF;">{status}</span>
 </div>
 <p style="margin:0.75rem 0 0.2rem 0;font-weight:600;font-size:0.9rem;opacity:0.78;">Summary</p>
-<p style="margin:0;font-size:1rem;">{b['summary']}</p>
+<p style="margin:0;font-size:1rem;">{safe_summary}</p>
 <div class="action-box">
 <b>Recommended Dispatch Action</b><br/>
-{b['recommended_action']}
+{safe_action}
 </div>
 </div>""",
                 unsafe_allow_html=True,
