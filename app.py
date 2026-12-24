@@ -52,168 +52,168 @@ st.set_page_config(
 
 st.markdown(
     """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-    html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
 
-    .block-container {
-        padding-top: 1.4rem;
-        padding-bottom: 2.5rem;
-        max-width: 1280px;
-    }
+.block-container {
+    padding-top: 1.4rem;
+    padding-bottom: 2.5rem;
+    max-width: 1280px;
+}
 
-    /* Hero Banner */
-    .paani-hero {
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(125deg, #062038 0%, #0B3A5D 50%, #0E6BA8 100%);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        border-radius: 18px;
-        padding: 1.5rem 2rem;
-        margin-bottom: 1.2rem;
-        box-shadow: 0 14px 34px rgba(2, 22, 40, 0.28);
-        color: #F8FAFC;
-    }
-    .paani-hero::after {
-        content: "";
-        position: absolute;
-        top: -40%;
-        right: -8%;
-        width: 340px;
-        height: 340px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(34, 211, 238, 0.26) 0%, rgba(14, 165, 233, 0) 70%);
-        pointer-events: none;
-    }
-    .hero-top {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.8rem;
-    }
-    .hero-title {
-        font-size: 2rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        margin: 0;
-        line-height: 1.15;
-        color: #FFFFFF;
-    }
-    .hero-sub {
-        margin: 0.35rem 0 0 0;
-        font-size: 0.96rem;
-        color: rgba(226, 232, 240, 0.9);
-    }
-    .badge-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-    }
-    .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.3rem 0.78rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        backdrop-filter: blur(8px);
-    }
-    .pill-live { background: rgba(16, 185, 129, 0.22); color: #A7F3D0; border-color: rgba(52, 211, 153, 0.5); }
-    .pill-ai   { background: rgba(56, 189, 248, 0.24); color: #BAE6FD; border-color: rgba(56, 189, 248, 0.55); }
-    .pill-fb   { background: rgba(245, 158, 11, 0.24); color: #FDE68A; border-color: rgba(251, 191, 36, 0.55); }
-    .pill-off  { background: rgba(239, 68, 68, 0.28); color: #FECACA; border-color: rgba(248, 113, 113, 0.55); }
+/* Hero Banner */
+.paani-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #062038 0%, #0B3A5D 50%, #0E6BA8 100%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 18px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 14px 34px rgba(2, 22, 40, 0.28);
+    color: #F8FAFC;
+}
+.paani-hero::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -8%;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.26) 0%, rgba(14, 165, 233, 0) 70%);
+    pointer-events: none;
+}
+.hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+}
+.hero-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.15;
+    color: #FFFFFF;
+}
+.hero-sub {
+    margin: 0.35rem 0 0 0;
+    font-size: 0.96rem;
+    color: rgba(226, 232, 240, 0.9);
+}
+.badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+}
+.pill-live { background: rgba(16, 185, 129, 0.22); color: #A7F3D0; border-color: rgba(52, 211, 153, 0.5); }
+.pill-ai   { background: rgba(56, 189, 248, 0.24); color: #BAE6FD; border-color: rgba(56, 189, 248, 0.55); }
+.pill-fb   { background: rgba(245, 158, 11, 0.24); color: #FDE68A; border-color: rgba(251, 191, 36, 0.55); }
+.pill-off  { background: rgba(239, 68, 68, 0.28); color: #FECACA; border-color: rgba(248, 113, 113, 0.55); }
 
-    @keyframes pulse-dot {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.35); opacity: 0.65; }
-    }
-    .dot {
-        width: 8px; height: 8px; border-radius: 50%; display: inline-block;
-        animation: pulse-dot 1.8s ease-in-out infinite;
-    }
+@keyframes pulse-dot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.65; }
+}
+.dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+    animation: pulse-dot 1.8s ease-in-out infinite;
+}
 
-    /* Hot-zone ticker strip */
-    .hot-banner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.6rem;
-        background: linear-gradient(90deg, rgba(239, 68, 68, 0.16), rgba(249, 115, 22, 0.12));
-        border: 1px solid rgba(239, 68, 68, 0.45);
-        border-left: 5px solid #EF4444;
-        border-radius: 12px;
-        padding: 0.68rem 1.05rem;
-        margin-bottom: 1rem;
-        font-size: 0.9rem;
-    }
+/* Hot-zone ticker strip */
+.hot-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.16), rgba(249, 115, 22, 0.12));
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    border-left: 5px solid #EF4444;
+    border-radius: 12px;
+    padding: 0.68rem 1.05rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
 
-    /* Triage Result Card */
-    .triage-card {
-        border-radius: 16px;
-        padding: 1.25rem 1.4rem;
-        border: 1px solid rgba(14, 165, 233, 0.35);
-        background: linear-gradient(155deg, rgba(14, 165, 233, 0.08), rgba(15, 23, 42, 0.03));
-        margin-top: 0.8rem;
-    }
-    .triage-card-hot {
-        border-color: rgba(239, 68, 68, 0.55);
-        background: linear-gradient(155deg, rgba(239, 68, 68, 0.12), rgba(249, 115, 22, 0.05));
-    }
-    .triage-chip {
-        display: inline-block;
-        padding: 0.25rem 0.65rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        margin-right: 0.45rem;
-        margin-bottom: 0.35rem;
-        letter-spacing: 0.03em;
-    }
-    .action-box {
-        margin-top: 0.7rem;
-        padding: 0.75rem 0.95rem;
-        border-radius: 10px;
-        border-left: 4px solid #0EA5E9;
-        background: rgba(14, 165, 233, 0.10);
-        font-size: 0.92rem;
-    }
+/* Triage Result Card */
+.triage-card {
+    border-radius: 16px;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    background: linear-gradient(155deg, rgba(14, 165, 233, 0.08), rgba(15, 23, 42, 0.03));
+    margin-top: 0.8rem;
+}
+.triage-card-hot {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: linear-gradient(155deg, rgba(239, 68, 68, 0.12), rgba(249, 115, 22, 0.05));
+}
+.triage-chip {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.45rem;
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.03em;
+}
+.action-box {
+    margin-top: 0.7rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 10px;
+    border-left: 4px solid #0EA5E9;
+    background: rgba(14, 165, 233, 0.10);
+    font-size: 0.92rem;
+}
 
-    /* Metric card polish */
-    div[data-testid="stMetric"] {
-        border: 1px solid rgba(148, 163, 184, 0.28);
-        border-radius: 14px;
-        padding: 0.9rem 1.05rem;
-        background: linear-gradient(180deg, rgba(14, 165, 233, 0.06), rgba(14, 165, 233, 0.01));
-    }
+/* Metric card polish */
+div[data-testid="stMetric"] {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 14px;
+    padding: 0.9rem 1.05rem;
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.06), rgba(14, 165, 233, 0.01));
+}
 
-    /* Tab labels */
-    button[data-baseweb="tab"] {
-        font-weight: 600 !important;
-        font-size: 0.95rem !important;
-    }
+/* Tab labels */
+button[data-baseweb="tab"] {
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+}
 
-    /* Sidebar brand card */
-    .side-card {
-        border: 1px solid rgba(56, 189, 248, 0.28);
-        border-radius: 12px;
-        padding: 0.8rem 0.9rem;
-        background: rgba(14, 165, 233, 0.07);
-        margin-bottom: 0.8rem;
-        font-size: 0.84rem;
-    }
-    </style>
-    """,
+/* Sidebar brand card */
+.side-card {
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 12px;
+    padding: 0.8rem 0.9rem;
+    background: rgba(14, 165, 233, 0.07);
+    margin-bottom: 0.8rem;
+    font-size: 0.84rem;
+}
+</style>
+""",
     unsafe_allow_html=True,
 )
 
@@ -330,7 +330,7 @@ api_online = health is not None and health.get("status") == "ok"
 llm_live = bool(health and health.get("llm"))
 
 # ---------------------------------------------------------------------------
-# Hero Header
+# Hero Header (no leading indentation so Markdown won't render code blocks)
 # ---------------------------------------------------------------------------
 
 if api_online:
@@ -345,22 +345,15 @@ else:
     mode_pill = ""
 
 st.markdown(
-    f"""
-    <div class="paani-hero">
-        <div class="hero-top">
-            <div>
-                <h1 class="hero-title">💧 Paani Alert · DropGrid</h1>
-                <p class="hero-sub">
-                    Karachi Water Incident Triage &amp; Hot-Zone Command — Citizen Signal → AI Classification → Dispatch Action
-                </p>
-            </div>
-            <div class="badge-row">
-                {status_pill}
-                {mode_pill}
-            </div>
-        </div>
-    </div>
-    """,
+    f"""<div class="paani-hero">
+<div class="hero-top">
+<div>
+<h1 class="hero-title">💧 Paani Alert · DropGrid</h1>
+<p class="hero-sub">Karachi Water Incident Triage &amp; Hot-Zone Command — Citizen Signal → AI Classification → Dispatch Action</p>
+</div>
+<div class="badge-row">{status_pill}{mode_pill}</div>
+</div>
+</div>""",
     unsafe_allow_html=True,
 )
 
@@ -371,15 +364,13 @@ st.markdown(
 with st.sidebar:
     st.markdown("### 🎛️ Command Deck")
     st.markdown(
-        f"""
-        <div class="side-card">
-            <b>Backend Endpoint</b><br/>
-            <code>{API_URL}</code><br/><br/>
-            <b>Hot-Zone Rule</b><br/>
-            2+ open reports in the same Karachi zone automatically escalate every open incident to
-            <span style="color:#EF4444;font-weight:700;">ESCALATED - HOT ZONE</span>.
-        </div>
-        """,
+        f"""<div class="side-card">
+<b>Backend Endpoint</b><br/>
+<code>{API_URL}</code><br/><br/>
+<b>Hot-Zone Rule</b><br/>
+2+ open reports in the same Karachi zone automatically escalate every open incident to
+<span style="color:#EF4444;font-weight:700;">ESCALATED - HOT ZONE</span>.
+</div>""",
         unsafe_allow_html=True,
     )
 
@@ -426,12 +417,10 @@ hot_zones_list = sorted({r["area"] for r in reports if r["status"] == STATUS_ESC
 if hot_zones_list:
     zones_html = " · ".join(f"<b>{z}</b>" for z in hot_zones_list)
     st.markdown(
-        f"""
-        <div class="hot-banner">
-            <div>🚨 <b>ACTIVE HOT-ZONE ESCALATION:</b> {zones_html}</div>
-            <div style="font-size:0.8rem;opacity:0.85;">{len(hot_zones_list)} distinct area(s) require priority dispatch</div>
-        </div>
-        """,
+        f"""<div class="hot-banner">
+<div>🚨 <b>ACTIVE HOT-ZONE ESCALATION:</b> {zones_html}</div>
+<div style="font-size:0.8rem;opacity:0.85;">{len(hot_zones_list)} distinct area(s) require priority dispatch</div>
+</div>""",
         unsafe_allow_html=True,
     )
 
@@ -559,25 +548,23 @@ with tab_report:
 
             card_cls = "triage-card triage-card-hot" if is_hot else "triage-card"
             st.markdown(
-                f"""
-                <div class="{card_cls}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
-                        <span style="font-weight:800;font-size:1.05rem;">Report #{last['report_id']} · {last['area']}</span>
-                        <span class="triage-chip" style="background:{source_bg};color:#FFF;margin:0;">{source_label}</span>
-                    </div>
-                    <div>
-                        <span class="triage-chip" style="background:#0F172A;color:#E2E8F0;">{ISSUE_ICON.get(itype, '⚠️')} {itype}</span>
-                        <span class="triage-chip" style="background:{sev_color};color:#FFF;">{sev}</span>
-                        <span class="triage-chip" style="background:{'#DC2626' if is_hot else '#0EA5E9'};color:#FFF;">{status}</span>
-                    </div>
-                    <p style="margin:0.75rem 0 0.2rem 0;font-weight:600;font-size:0.9rem;opacity:0.78;">Summary</p>
-                    <p style="margin:0;font-size:1rem;">{b['summary']}</p>
-                    <div class="action-box">
-                        <b>Recommended Dispatch Action</b><br/>
-                        {b['recommended_action']}
-                    </div>
-                </div>
-                """,
+                f"""<div class="{card_cls}">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+<span style="font-weight:800;font-size:1.05rem;">Report #{last['report_id']} · {last['area']}</span>
+<span class="triage-chip" style="background:{source_bg};color:#FFF;margin:0;">{source_label}</span>
+</div>
+<div>
+<span class="triage-chip" style="background:#0F172A;color:#E2E8F0;">{ISSUE_ICON.get(itype, '⚠️')} {itype}</span>
+<span class="triage-chip" style="background:{sev_color};color:#FFF;">{sev}</span>
+<span class="triage-chip" style="background:{'#DC2626' if is_hot else '#0EA5E9'};color:#FFF;">{status}</span>
+</div>
+<p style="margin:0.75rem 0 0.2rem 0;font-weight:600;font-size:0.9rem;opacity:0.78;">Summary</p>
+<p style="margin:0;font-size:1rem;">{b['summary']}</p>
+<div class="action-box">
+<b>Recommended Dispatch Action</b><br/>
+{b['recommended_action']}
+</div>
+</div>""",
                 unsafe_allow_html=True,
             )
 
