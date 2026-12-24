@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "issue_type": { "enum": ["shortage", "leakage", "flooding", "other"] },
+        "severity": { "enum": ["low", "medium", "high", "critical"] },
+        "summary": { "type": "string", "maxLength": 160 },
+        "recommended_action": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["issue_type", "severity", "summary", "recommended_action"],
+      "additionalProperties": false
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "area": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "issue_type": { "enum": ["shortage", "leakage", "flooding", "other"] },
+        "severity": { "enum": ["low", "medium", "high", "critical"] },
+        "summary": { "type": "string" },
+        "status": { "enum": ["OPEN", "ESCALATED - HOT ZONE", "RESOLVED"] },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "area", "lat", "lng", "issue_type", "severity", "summary", "status", "created_at"]
+    },
+    "copilot_request": {
+      "type": "object",
+      "properties": { "message": { "type": "string", "minLength": 1 } },
+      "required": ["message"]
+    },
+    "copilot_response": {
+      "type": "object",
+      "properties": {
+        "answer": { "type": "string" },
+        "tool_calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "enum": ["get_zone_summary", "draft_advisory"] },
+              "args": { "type": "object" },
+              "result": { "type": "object" }
+            },
+            "required": ["name", "args", "result"]
+          }
+        }
+      },
+      "required": ["answer", "tool_calls"]
+    }
+  }
+}
