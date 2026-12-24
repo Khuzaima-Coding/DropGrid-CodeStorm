@@ -1,0 +1,7 @@
+.env
+paani
+paani.db
+*.db
+__pycache__/
+.venv/
+*.pyc

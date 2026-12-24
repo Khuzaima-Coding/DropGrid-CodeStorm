@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+streamlit
+pandas
+requests
+google-genai
